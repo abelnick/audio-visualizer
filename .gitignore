@@ -1,21 +1,24 @@
+# Python bytecode & environments
 __pycache__/
 *.py[cod]
 *$py.class
-
 .venv/
 env/
 venv/
 
+# IDEs & Editors
+.vscode/
+.idea/
+
+# Media and Output files
 output/
 *.mp3
 *.wav
 *.mp4
 
-.vscode/
-.idea/
-
 # PyInstaller & EXE Build artifacts
 build/
 dist/
 *.spec
+*.exe
 ffmpeg.exe
