@@ -1,7 +1,29 @@
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
+
+
+def get_ffmpeg_path() -> str:
+    """Возвращает путь к FFmpeg: использует вшитый файл при запуске .exe
+
+    или системную команду при обычном запуске через Python.
+    """
+    if getattr(sys, "frozen", False):
+        # Если программа запущена из скомпилированного .exe
+        bundle_dir = getattr(sys, "_MEIPASS", os.path.dirname(sys.executable))
+        embedded_ffmpeg = os.path.join(bundle_dir, "ffmpeg.exe")
+        if os.path.exists(embedded_ffmpeg):
+            return embedded_ffmpeg
+
+    # При обычном запуске через Python
+    local_ffmpeg = Path(__file__).parent / "ffmpeg.exe"
+    if local_ffmpeg.exists():
+        return str(local_ffmpeg)
+
+    # Фоллбэк на системный FFmpeg
+    return "ffmpeg"
 
 
 def get_filter_complex(mode: str, bg_color: str) -> str:
@@ -13,11 +35,15 @@ def get_filter_complex(mode: str, bg_color: str) -> str:
 
     # 2. Цветная спектрограмма
     elif mode == "spectrum":
-        vis_filter = "[1:a]showspectrum=s=1280x360:mode=combined:color=rainbow:slide=scroll[vis];"
+        vis_filter = (
+            "[1:a]showspectrum=s=1280x360:mode=combined:color=rainbow:slide=scroll[vis];"
+        )
 
     # 3. Столбцы гистограммы частот
     elif mode == "bars":
-        vis_filter = "[1:a]showfreqs=s=1280x360:mode=bar:ascale=log:fscale=log:colors=0xFF5500[vis];"
+        vis_filter = (
+            "[1:a]showfreqs=s=1280x360:mode=bar:ascale=log:fscale=log:colors=0xFF5500[vis];"
+        )
 
     else:
         raise ValueError(f"Неизвестный режим: {mode}")
@@ -39,6 +65,9 @@ def generate_video(
         print(f"Ошибка: Файл {audio_path} не найден.")
         sys.exit(1)
 
+    # Определяем путь к бинарнику FFmpeg (вшитому или системному)
+    ffmpeg_bin = get_ffmpeg_path()
+
     if not output_path:
         output_dir = Path("output")
         output_dir.mkdir(exist_ok=True)
@@ -49,7 +78,7 @@ def generate_video(
     filter_complex = get_filter_complex(mode, bg_color)
 
     cmd = [
-        "ffmpeg",
+        ffmpeg_bin,
         "-y",
         "-f",
         "lavfi",

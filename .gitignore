@@ -13,3 +13,9 @@ output/
 
 .vscode/
 .idea/
+
+# PyInstaller & EXE Build artifacts
+build/
+dist/
+*.spec
+ffmpeg.exe
