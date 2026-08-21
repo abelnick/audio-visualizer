@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎵 Audio Visualizer CLI
+#  Audio Visualizer CLI
 
 **Быстрая генерация стильных видео-визуализаций из ваших аудиофайлов с помощью Python и FFmpeg.**
 
