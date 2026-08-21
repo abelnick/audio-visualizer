@@ -5,20 +5,26 @@ __pycache__/
 .venv/
 env/
 venv/
+ENV/
 
 # IDEs & Editors
 .vscode/
 .idea/
 
-# Media and Output files
+# Media & Output files
 output/
 *.mp3
 *.wav
 *.mp4
 
-# PyInstaller & EXE Build artifacts
+# PyInstaller, EXE & Build artifacts
 build/
 dist/
 *.spec
 *.exe
 ffmpeg.exe
+
+# Local GUI & Assets
+gui.py
+icon.ico
+*.ico
