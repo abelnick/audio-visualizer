@@ -8,9 +8,17 @@
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![FFmpeg](https://img.shields.io/badge/dependency-FFmpeg-red.svg)
 
-[Возможности](#-возможности) • [Быстрый старт](#%EF%B8%8F-быстрый-старт) • [Использование](#-использование)
+[Демонстрация](#-демонстрация) • [Возможности](#-возможности) • [Быстрый старт](#%EF%B8%8F-быстрый-старт) • [Использование](#-использование)
 
 </div>
+
+---
+
+## 📸 Демонстрация
+
+| Режим `waves` (Волна) | Режим `spectrum` (Спектр) | Режим `bars` (Эквалайзер) |
+| :---: | :---: | :---: |
+| ![Waves Demo](assets/demo-waves.gif) | ![Spectrum Demo](assets/demo-spectrum.gif) | ![Bars Demo](assets/demo-bars.gif) |
 
 ---
 
