@@ -1,136 +1,97 @@
 <div align="center">
 
+# 🎵 Audio Visualizer CLI
 
+**Быстрая генерация стильных видео-визуализаций из ваших аудиофайлов с помощью Python и FFmpeg.**
 
-Audio Visualizer CLI
+![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![FFmpeg](https://img.shields.io/badge/dependency-FFmpeg-red.svg)
 
-
-
-Быстрая генерация стильных видео-визуализаций из ваших аудиофайлов с помощью Python и FFmpeg.
-
-
-
-
-
-
-
-
-
-
-
-
-
-Возможности • Быстрый старт • Использование
-
-
+[Возможности](#-возможности) • [Быстрый старт](#%EF%B8%8F-быстрый-старт) • [Использование](#-использование)
 
 </div>
 
+---
 
+## ✨ Возможности
 
-✨ Возможности
+- 🎨 **3 режима визуализации:**
+  - `waves` — классическая осциллограмма / аудиоволна.
+  - `spectrum` — радужная спектрограмма частот.
+  - `bars` — динамические столбцы эквалайзера.
+- 🌈 **Кастомизация фона:** Поддержка Hex-цветов (`0x111111`, `0x0f0c1b` и др.).
+- ⚡ **Без тяжелых зависимостей:** Исполняется на чистом Python и системном FFmpeg.
+- 📂 **Удобный вывод:** Автоматическое создание папки `output/` для готовых `.mp4`.
 
-🎨 3 режима визуализации:
+---
 
-waves — классическая осциллограмма / аудиоволна.
+## ⚙️ Быстрый старт
 
-spectrum — радужная спектрограмма частот.
+### 1. Установите FFmpeg
 
-bars — динамические столбцы эквалайзера.
+Для работы скрипта требуется **FFmpeg**, добавленный в переменные окружения (`PATH`).
 
-🌈 Кастомизация фона: Поддержка Hex-цветов (0x111111, 0x0f0c1b и др.).
+* **Windows:**
+  ```bash
+  winget install FFmpeg
+  ```
 
-⚡ Без тяжелых зависимостей: Исполняется на чистом Python и системном FFmpeg.
+* **macOS:**
+  ```bash
+  brew install ffmpeg
+  ```
 
-📂 Удобный вывод: Автоматическое создание папки output/ для готовых .mp4.
+* **Linux (Ubuntu/Debian):**
+  ```bash
+  sudo apt update && sudo apt install ffmpeg
+  ```
 
-⚙️ Быстрый старт
-
-1\. Установите FFmpeg
-
-
-
-Для работы скрипта требуется FFmpeg, добавленный в переменные окружения (PATH).
-
-
-
-Windows:
-
-
-
-winget install FFmpeg
-
-
-
-macOS:
-
-
-
-brew install ffmpeg
-
-
-
-Linux (Ubuntu/Debian):
-
-
-
-sudo apt update \&\& sudo apt install ffmpeg
-
-2\. Клонируйте репозиторий
-
+### 2. Клонируйте репозиторий
+```bash
 git clone https://github.com/abelnick/audio-visualizer.git
-
 cd audio-visualizer
+```
 
-🚀 Использование
+---
 
+## 🚀 Использование
 
-
-Базовый запуск (создаст видео с визуализацией waves):
-
-
-
+Базовый запуск (создаст видео с визуализацией `waves`):
+```bash
 python main.py -i track.mp3
+```
 
-Примеры с флагами
+### Примеры с флагами
 
+* **Волна на темном фоне:**
+  ```bash
+  python main.py -i track.mp3 -m waves -c "0x0a0a1a"
+  ```
 
+* **Радужная спектрограмма:**
+  ```bash
+  python main.py -i track.mp3 -m spectrum
+  ```
 
-Волна на темном фоне:
+* **Эквалайзер в формате .wav:**
+  ```bash
+  python main.py -i track.wav -m bars
+  ```
 
+---
 
+## 📋 Аргументы командной строки
 
-python main.py -i track.mp3 -m waves -c "0x0a0a1a"
+| Аргумент | Короткий | Описание | По умолчанию |
+| :--- | :--- | :--- | :--- |
+| `--input` | `-i` | **[Обязательный]** Путь к аудиофайлу (`.mp3`, `.wav`) | — |
+| `--output` | `-o` | Путь для сохранения `.mp4` файла | `output/<name>_<mode>.mp4` |
+| `--mode` | `-m` | Режим визуализатора (`waves`, `spectrum`, `bars`) | `waves` |
+| `--color` | `-c` | Цвет фона в HEX формате (`0xRRGGBB`) | `0x111111` |
 
+---
 
-
-Радужная спектрограмма:
-
-
-
-python main.py -i track.mp3 -m spectrum
-
-
-
-Эквалайзер в формате .wav:
-
-
-
-python main.py -i track.wav -m bars
-
-📋 Аргументы командной строки
-
-Аргумент	Короткий	Описание	По умолчанию
-
-\--input	-i	\[Обязательный] Путь к аудиофайлу (.mp3, .wav)	—
-
-\--output	-o	Путь для сохранения .mp4 файла	output/<name>\_<mode>.mp4
-
-\--mode	-m	Режим визуализатора (waves, spectrum, bars)	waves
-
-\--color	-c	Цвет фона в HEX формате (0xRRGGBB)	0x111111
-
-
-
-<p align="center"> <small>Разработано в учебных целях. Лицензия <a href="LICENSE">MIT</a>.</small> </p>
-
+<p align="center">
+  <small>Разработано в учебных целях. Лицензия <a href="LICENSE">MIT</a>.</small>
+</p>
